@@ -80,7 +80,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 
 function Brand({ light = false }: { light?: boolean }) {
   return (
-    <div className={`flex items-center gap-3 ${light ? "text-white" : "text-[#15372f]"}`}>
+    <div className={`flex items-center gap-3 ${light ? "text-[#F4EBDD]" : "text-[#153B50]"}`}>
       <span className={`brand-mark ${light ? "brand-mark-light" : ""}`}>
         <Icon name="stethoscope" size={21} />
       </span>
@@ -251,23 +251,23 @@ function Login({
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f4ef] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
-      <section className="relative hidden overflow-hidden bg-[#143c32] p-12 text-white lg:flex lg:flex-col">
-        <div className="absolute -left-36 bottom-[-260px] h-[560px] w-[560px] rounded-full border border-white/10" />
-        <div className="absolute -left-20 bottom-[-200px] h-[420px] w-[420px] rounded-full border border-white/10" />
+    <main className="min-h-screen bg-[#F4EBDD] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
+      <section className="relative hidden overflow-hidden bg-[#153B50] p-12 text-[#F4EBDD] lg:flex lg:flex-col">
+        <div className="absolute -left-36 bottom-[-260px] h-[560px] w-[560px] rounded-full border border-[#153B50]/10" />
+        <div className="absolute -left-20 bottom-[-200px] h-[420px] w-[420px] rounded-full border border-[#153B50]/10" />
         <Brand light />
         <div className="relative my-auto max-w-[610px] px-[5%]">
-          <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d9f29c] text-[#173a31]">
+          <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E6B85C] text-[#153B50]">
             <Icon name="stethoscope" size={30} />
           </div>
           <h1 className="font-serif text-6xl leading-[1.07] tracking-[-0.04em]">
             Discover now
           </h1>
-          <p className="mt-7 max-w-lg text-lg leading-8 text-[#c7d9d2]">
+          <p className="mt-7 max-w-lg text-lg leading-8 text-[#F4EBDD]">
             Unlock the stories behind medicine&apos;s greatest discoveries. Sign in to explore the people, practices and breakthroughs that changed healthcare throughout history.
           </p>
         </div>
-        <div className="relative flex items-center gap-3 text-sm text-[#abc5bc]">
+        <div className="relative flex items-center gap-3 text-sm text-[#F4EBDD]">
           <Icon name="shield" size={18} />
           <span>Information on this website is trusted.</span>
         </div>
@@ -276,44 +276,44 @@ function Login({
       <section className="flex min-h-screen items-center justify-center px-6 py-10 sm:px-12">
         <div className="w-full max-w-[460px]">
           <div className="mb-12 lg:hidden"><Brand /></div>
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#6b857c]">Welcome back</p>
-          <h2 className="font-serif text-[42px] leading-tight text-[#14372f] sm:text-5xl">Sign in to learn more</h2>
-          <p className="mt-4 text-[#66756f]">Access useful material on the history of medicine.</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#283746]">Welcome back</p>
+          <h2 className="font-serif text-[42px] leading-tight text-[#153B50] sm:text-5xl">Sign in to learn more</h2>
+          <p className="mt-4 text-[#283746]">Access useful material on the history of medicine.</p>
 
           <form onSubmit={submit} className="mt-10 space-y-5">
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[#29453d]">Email address</span>
+              <span className="mb-2 block text-sm font-semibold text-[#153B50]">Email address</span>
               <span className="input-shell">
                 <Icon name="mail" size={19} />
                 <input required type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} />
               </span>
             </label>
             <label className="block">
-              <span className="mb-2 flex items-center justify-between text-sm font-semibold text-[#29453d]">
+              <span className="mb-2 flex items-center justify-between text-sm font-semibold text-[#153B50]">
                 <span>Password</span>
-                <button type="button" className="text-[#357565] hover:underline">Forgot password?</button>
+                <button type="button" className="text-[#153B50] hover:underline">Forgot password?</button>
               </span>
               <span className="input-shell">
                 <Icon name="lock" size={19} />
                 <input required type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} />
                 <button
                   type="button"
-                  className="text-xs font-bold uppercase tracking-wider text-[#608077]"
+                  className="text-xs font-bold uppercase tracking-wider text-[#283746]"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
               </span>
             </label>
-            {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
+            {error && <p className="text-sm text-[#D96C59]" role="alert">{error}</p>}
             <button className="primary-button mt-2 w-full disabled:cursor-wait disabled:opacity-70" type="submit" disabled={submitting}>
               {submitting ? "Signing in..." : "Sign in"} <Icon name="arrow" size={18} />
             </button>
           </form>
-          <p className="mt-8 text-center text-sm text-[#728079]">
-            New to Medical Time Machine? <button type="button" onClick={onCreateAccount} className="font-semibold text-[#256554] hover:underline">Create an account</button>
+          <p className="mt-8 text-center text-sm text-[#283746]">
+            New to Medical Time Machine? <button type="button" onClick={onCreateAccount} className="font-semibold text-[#153B50] hover:underline">Create an account</button>
           </p>
-          <p className="mt-12 text-center text-xs leading-5 text-[#87928e]">
+          <p className="mt-12 text-center text-xs leading-5 text-[#283746]">
             For educational purposes only. Always consult a qualified healthcare professional for medical advice.
           </p>
         </div>
@@ -356,21 +356,21 @@ function CreateAccount({
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f4ef] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
-      <section className="relative hidden overflow-hidden bg-[#143c32] p-12 text-white lg:flex lg:flex-col">
-        <div className="absolute -left-36 bottom-[-260px] h-[560px] w-[560px] rounded-full border border-white/10" />
-        <div className="absolute -left-20 bottom-[-200px] h-[420px] w-[420px] rounded-full border border-white/10" />
+    <main className="min-h-screen bg-[#F4EBDD] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
+      <section className="relative hidden overflow-hidden bg-[#153B50] p-12 text-[#F4EBDD] lg:flex lg:flex-col">
+        <div className="absolute -left-36 bottom-[-260px] h-[560px] w-[560px] rounded-full border border-[#153B50]/10" />
+        <div className="absolute -left-20 bottom-[-200px] h-[420px] w-[420px] rounded-full border border-[#153B50]/10" />
         <Brand light />
         <div className="relative my-auto max-w-[610px] px-[5%]">
-          <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d9f29c] text-[#173a31]">
+          <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E6B85C] text-[#153B50]">
             <Icon name="stethoscope" size={30} />
           </div>
           <h1 className="font-serif text-6xl leading-[1.07] tracking-[-0.04em]">Start exploring.</h1>
-          <p className="mt-7 max-w-lg text-lg leading-8 text-[#c7d9d2]">
+          <p className="mt-7 max-w-lg text-lg leading-8 text-[#283746]">
             Create an account to explore the people, practices, and discoveries that shaped medicine.
           </p>
         </div>
-        <div className="relative flex items-center gap-3 text-sm text-[#abc5bc]">
+        <div className="relative flex items-center gap-3 text-sm text-[#283746]">
           <Icon name="shield" size={18} />
           <span>Your account is saved in this browser only.</span>
         </div>
@@ -379,53 +379,53 @@ function CreateAccount({
       <section className="flex min-h-screen items-center justify-center px-6 py-10 sm:px-12">
         <div className="w-full max-w-[460px]">
           <div className="mb-12 lg:hidden"><Brand /></div>
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#6b857c]">Join us</p>
-          <h2 className="font-serif text-[42px] leading-tight text-[#14372f] sm:text-5xl">Create your account</h2>
-          <p className="mt-4 text-[#66756f]">Enter your email and choose a password to get started.</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#283746]">Join us</p>
+          <h2 className="font-serif text-[42px] leading-tight text-[#153B50] sm:text-5xl">Create your account</h2>
+          <p className="mt-4 text-[#283746]">Enter your email and choose a password to get started.</p>
 
           <form onSubmit={submit} className="mt-10 space-y-5">
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[#29453d]">First name</span>
+              <span className="mb-2 block text-sm font-semibold text-[#153B50]">First name</span>
               <span className="input-shell">
                 <Icon name="user" size={19} />
                 <input required autoComplete="given-name" maxLength={80} value={firstName} onChange={(event) => setFirstName(event.target.value)} />
               </span>
             </label>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[#29453d]">Email address</span>
+              <span className="mb-2 block text-sm font-semibold text-[#153B50]">Email address</span>
               <span className="input-shell">
                 <Icon name="mail" size={19} />
                 <input required type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} />
               </span>
             </label>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[#29453d]">Password</span>
+              <span className="mb-2 block text-sm font-semibold text-[#153B50]">Password</span>
               <span className="input-shell">
                 <Icon name="lock" size={19} />
                 <input required minLength={8} type={showPassword ? "text" : "password"} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} />
               </span>
-              <span className="mt-2 block text-xs text-[#728079]">Use at least 8 characters.</span>
+              <span className="mt-2 block text-xs text-[#283746]">Use at least 8 characters.</span>
             </label>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[#29453d]">Re-enter password</span>
+              <span className="mb-2 block text-sm font-semibold text-[#153B50]">Re-enter password</span>
               <span className="input-shell">
                 <Icon name="lock" size={19} />
                 <input required minLength={8} type={showPassword ? "text" : "password"} autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
-                <button type="button" className="text-xs font-bold uppercase tracking-wider text-[#608077]" onClick={() => setShowPassword(!showPassword)}>
+                <button type="button" className="text-xs font-bold uppercase tracking-wider text-[#283746]" onClick={() => setShowPassword(!showPassword)}>
                   {showPassword ? "Hide" : "Show"}
                 </button>
               </span>
             </label>
-            {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
-            <p className="text-xs leading-5 text-[#87928e]">
+            {error && <p className="text-sm text-[#D96C59]" role="alert">{error}</p>}
+            <p className="text-xs leading-5 text-[#283746]">
               This demo saves your account on this browser and device only. Passwords are stored as salted hashes, not plaintext.
             </p>
             <button className="primary-button mt-2 w-full disabled:cursor-wait disabled:opacity-70" type="submit" disabled={submitting}>
               {submitting ? "Creating account..." : "Create account"} <Icon name="arrow" size={18} />
             </button>
           </form>
-          <p className="mt-8 text-center text-sm text-[#728079]">
-            Already have an account? <button type="button" onClick={onBackToLogin} className="font-semibold text-[#256554] hover:underline">Sign in</button>
+          <p className="mt-8 text-center text-sm text-[#283746]">
+            Already have an account? <button type="button" onClick={onBackToLogin} className="font-semibold text-[#153B50] hover:underline">Sign in</button>
           </p>
         </div>
       </section>
@@ -476,16 +476,16 @@ function Shell({
   }, [todayLabel]);
 
   return (
-    <div className="min-h-screen bg-[#f4f5f0] text-[#193b32]">
+    <div className="min-h-screen bg-[#F4EBDD] text-[#153B50]">
       <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
         <div className="flex items-center justify-between">
           <Brand light />
-          <button className="text-white/70 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu">
+          <button className="text-[#F4EBDD]/70 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu">
             <Icon name="x" />
           </button>
         </div>
         <nav className="mt-6 min-h-0 flex-1 space-y-2 overflow-y-auto">
-          <p className="mb-4 px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">Medicine history</p>
+          <p className="mb-4 px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/45">Medicine history</p>
           {navItems.map((item) => (
             <button
               key={item.page}
@@ -499,28 +499,28 @@ function Shell({
         </nav>
         <div className="mt-auto rounded-2xl bg-white/[0.07] p-4">
           <div className="mb-3 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#d7efa0] font-serif font-bold text-[#173c32]">{firstName.charAt(0).toUpperCase()}</div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E6B85C] font-serif font-bold text-[#153B50]">{firstName.charAt(0).toUpperCase()}</div>
             <div>
-              <p className="text-sm font-semibold text-white">{firstName}</p>
-              <p className="text-xs text-white/50">Personal account</p>
+              <p className="text-sm font-semibold text-[#F4EBDD]">{firstName}</p>
+              <p className="text-xs text-[#F4EBDD]/50">Personal account</p>
             </div>
           </div>
-          <button onClick={onLogout} className="text-xs font-semibold text-white/60 transition hover:text-white">Sign out</button>
+          <button onClick={onLogout} className="text-xs font-semibold text-[#F4EBDD]/60 transition hover:text-[#F4EBDD]">Sign out</button>
         </div>
       </aside>
       {menuOpen && <button className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu" />}
       <div className="lg:pl-[270px]">
-        <header className="flex h-20 items-center justify-between border-b border-[#dce2dc] bg-[#f8f8f4]/90 px-5 backdrop-blur sm:px-9">
-          <button className="text-[#244d42] lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+        <header className="flex h-20 items-center justify-between border-b border-[#153B50] bg-[#F4EBDD]/90 px-5 backdrop-blur sm:px-9">
+          <button className="text-[#153B50] lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Icon name="menu" size={25} />
           </button>
-          <p className="hidden text-sm text-[#64776f] sm:block">{todayLabel}</p>
+          <p className="hidden text-sm text-[#283746] sm:block">{todayLabel}</p>
           <div className="ml-auto flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold">{firstName}</p>
-              <p className="text-xs text-[#77877f]">Member since 2024</p>
+              <p className="text-xs text-[#283746]">Member since 2024</p>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dce8de] text-sm font-bold">{firstName.charAt(0).toUpperCase()}</div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4EBDD] text-sm font-bold">{firstName.charAt(0).toUpperCase()}</div>
           </div>
         </header>
         <main className="mx-auto max-w-[1250px] p-5 sm:p-9 lg:p-10">{children}</main>
@@ -537,14 +537,26 @@ function Dashboard({ navigate }: { navigate: (page: Page) => void }) {
       </div>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {navItems.filter((item) => item.page !== "dashboard").map((item) => (
-          <li key={item.page}>
+          <li key={item.page} className={item.page === "caveman-ancient-medicine" ? "relative" : ""}>
             <button
               type="button"
               onClick={() => navigate(item.page)}
-              className="flex w-full items-start gap-3 rounded-xl border border-[#e1e7e1] px-3.5 py-3 text-left text-sm font-semibold leading-5 text-[#345247] transition hover:border-[#9cb2a8] hover:bg-[#f7faf5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#357565]"
+              className="group flex w-full items-start gap-3 rounded-xl border border-[#153B50] px-3.5 py-3 text-left text-sm font-semibold leading-5 text-[#153B50] transition hover:border-[#153B50] hover:bg-[#F4EBDD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153B50]"
             >
-              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#89a957]" />
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#E6B85C]" />
               {item.label}
+              {item.page === "caveman-ancient-medicine" && (
+                <span className="pointer-events-none absolute left-0 top-[calc(100%+10px)] z-30 flex w-[min(420px,calc(100vw-40px))] scale-95 items-center gap-5 rounded-xl border border-[#153B50] bg-[#F4EBDD] p-5 text-left opacity-0 shadow-lg transition-all duration-200 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 sm:left-[calc(100%+10px)] sm:top-0 sm:w-[420px]">
+                  <img
+                    src="/ancient_remedies.webp"
+                    alt="Ancient remedies"
+                    className="h-24 w-32 shrink-0 rounded-lg border border-[#153B50] object-cover"
+                  />
+                  <span className="text-base leading-7 text-[#283746]">
+                    - Learn about different natural ingredients used in ancient Greece and Egypt and how they were used.
+                  </span>
+                </span>
+              )}
             </button>
           </li>
         ))}
@@ -556,7 +568,7 @@ function Dashboard({ navigate }: { navigate: (page: Page) => void }) {
 function Medications() {
   const safety = [
     ["Small molecules", "Compact chemical compounds can enter cells and interact with proteins, enzymes, or receptors inside the body."],
-    ["Biologic medicines", "Larger, complex medicines—such as antibodies and proteins—are commonly produced using living cells."],
+    ["Biologic medicines", "Larger, complex medicinesÃ¢â‚¬â€such as antibodies and proteinsÃ¢â‚¬â€are commonly produced using living cells."],
     ["Vaccines", "Vaccines train the immune system to recognize a specific threat before it causes serious disease."],
     ["Gene and cell therapies", "Newer approaches may add genetic instructions or modify cells to address the source of a condition."],
   ];
@@ -564,9 +576,9 @@ function Medications() {
     <>
       <section className="page-hero">
         <div className="relative z-10 max-w-2xl">
-          <p className="eyebrow !text-[#a8cbbb]">The science of medicine</p>
-          <h1 className="mt-3 font-serif text-4xl leading-tight text-white sm:text-5xl">How medicines work in the body.</h1>
-          <p className="mt-5 max-w-xl leading-7 text-[#c7d9d1]">Medicines use many different biological pathways to prevent disease, relieve symptoms, or address an underlying cause.</p>
+          <p className="eyebrow !text-[#E6B85C]">The science of medicine</p>
+          <h1 className="mt-3 font-serif text-4xl leading-tight text-[#F4EBDD] sm:text-5xl">How medicines work in the body.</h1>
+          <p className="mt-5 max-w-xl leading-7 text-[#283746]">Medicines use many different biological pathways to prevent disease, relieve symptoms, or address an underlying cause.</p>
         </div>
         <div className="hero-symbol"><Icon name="pill" size={52} /></div>
       </section>
@@ -577,28 +589,28 @@ function Medications() {
           <h2 className="section-title mt-2">Different forms of modern medicine</h2>
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             {safety.map(([title, text], index) => (
-              <div key={title} className="rounded-2xl border border-[#e1e7e1] p-5">
-                <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#e5eed5] text-sm font-bold text-[#345947]">0{index + 1}</div>
+              <div key={title} className="rounded-2xl border border-[#153B50] p-5">
+                <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#F4EBDD] text-sm font-bold text-[#153B50]">0{index + 1}</div>
                 <h3 className="font-serif text-xl">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+                <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
               </div>
             ))}
           </div>
         </article>
         <aside className="space-y-6">
-          <article className="content-card border-l-4 border-l-[#c6dc82]">
+          <article className="content-card border-l-4 border-l-[#E6B85C]">
             <Icon name="shield" size={26} />
             <h3 className="mt-4 font-serif text-2xl">Targets and receptors</h3>
-            <p className="mt-3 text-sm leading-6 text-[#62736b]">Many medicines work by binding to a precise biological target, much like a key fitting a lock.</p>
-            <ul className="mt-4 space-y-3 text-sm leading-6 text-[#62736b]">
+            <p className="mt-3 text-sm leading-6 text-[#283746]">Many medicines work by binding to a precise biological target, much like a key fitting a lock.</p>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-[#283746]">
               <li><strong>Agonists</strong> activate a receptor.</li>
               <li><strong>Antagonists</strong> block a receptor.</li>
               <li><strong>Enzyme inhibitors</strong> slow a chemical reaction.</li>
             </ul>
           </article>
-          <article className="rounded-3xl bg-[#eee6d7] p-7">
-            <p className="text-sm font-bold text-[#365c4e]">The dose matters</p>
-            <p className="mt-2 text-sm leading-6 text-[#69766f]">Pharmacology studies how a medicine moves through the body and how its concentration influences both intended effects and side effects.</p>
+          <article className="rounded-3xl bg-[#F4EBDD] p-7">
+            <p className="text-sm font-bold text-[#153B50]">The dose matters</p>
+            <p className="mt-2 text-sm leading-6 text-[#283746]">Pharmacology studies how a medicine moves through the body and how its concentration influences both intended effects and side effects.</p>
           </article>
         </aside>
       </section>
@@ -609,36 +621,36 @@ function Medications() {
 
 function Wellness() {
   const ranges = [
-    { label: "Discovery", value: "Researchers identify a biological target", color: "bg-[#5f8962]" },
-    { label: "Preclinical research", value: "Candidates are studied in laboratories", color: "bg-[#89a957]" },
-    { label: "Clinical trials", value: "Safety and effectiveness are evaluated", color: "bg-[#c2a84f]" },
-    { label: "Regulatory review", value: "Independent experts review the evidence", color: "bg-[#cc7e48]" },
+    { label: "Discovery", value: "Researchers identify a biological target", color: "bg-[#82B7A5]" },
+    { label: "Preclinical research", value: "Candidates are studied in laboratories", color: "bg-[#E6B85C]" },
+    { label: "Clinical trials", value: "Safety and effectiveness are evaluated", color: "bg-[#E6B85C]" },
+    { label: "Regulatory review", value: "Independent experts review the evidence", color: "bg-[#E6B85C]" },
   ];
   return (
     <>
       <section className="mb-10 max-w-3xl">
-        <p className="eyebrow">Medicine development · Research</p>
+        <p className="eyebrow">Medicine development Ã‚Â· Research</p>
         <h1 className="page-title mt-3">From scientific idea to approved medicine</h1>
-        <p className="mt-5 text-lg leading-8 text-[#64766e]">Developing a medicine is a long, evidence-led process. Researchers test each candidate in stages to understand its quality, safety, and effectiveness.</p>
+        <p className="mt-5 text-lg leading-8 text-[#283746]">Developing a medicine is a long, evidence-led process. Researchers test each candidate in stages to understand its quality, safety, and effectiveness.</p>
       </section>
 
       <section className="grid gap-7 lg:grid-cols-[1fr_0.85fr]">
         <article className="content-card">
           <h2 className="section-title">The development pathway</h2>
-          <p className="mt-4 leading-7 text-[#65766e]">
+          <p className="mt-4 leading-7 text-[#283746]">
             Before a medicine reaches a pharmacy, scientists gather extensive evidence. Only a small fraction of early candidates complete every stage, and monitoring continues after approval.
           </p>
-          <div className="mt-7 overflow-hidden rounded-2xl border border-[#dfe5df]">
+          <div className="mt-7 overflow-hidden rounded-2xl border border-[#153B50]">
             {ranges.map((range) => (
-              <div key={range.label} className="grid grid-cols-[1fr_1.2fr] items-center border-b border-[#e5eae5] px-5 py-4 last:border-0">
+              <div key={range.label} className="grid grid-cols-[1fr_1.2fr] items-center border-b border-[#153B50] px-5 py-4 last:border-0">
                 <span className="flex items-center gap-3 text-sm font-semibold"><i className={`h-2.5 w-2.5 rounded-full ${range.color}`} />{range.label}</span>
-                <span className="text-sm text-[#65756e]">{range.value}</span>
+                <span className="text-sm text-[#283746]">{range.value}</span>
               </div>
             ))}
           </div>
         </article>
-        <article className="rounded-3xl bg-[#173f35] p-7 text-white sm:p-9">
-          <span className="icon-box bg-white/10 text-[#d6eca2]"><Icon name="heart" /></span>
+        <article className="rounded-3xl bg-[#153B50] p-7 text-[#F4EBDD] sm:p-9">
+          <span className="icon-box bg-white/10 text-[#E6B85C]"><Icon name="heart" /></span>
           <h2 className="mt-6 font-serif text-3xl">Three phases of clinical trials</h2>
           <div className="mt-6 space-y-5">
             {[
@@ -646,9 +658,9 @@ function Wellness() {
               ["Phase II", "Researchers explore effectiveness and common side effects."],
               ["Phase III", "Larger groups provide evidence about benefits and risks."],
             ].map(([title, text]) => (
-              <div key={title} className="flex gap-3 border-t border-white/10 pt-5 first:border-0 first:pt-0">
-                <span className="mt-0.5 text-[#d6eca2]"><Icon name="check" size={18} /></span>
-                <div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-6 text-white/60">{text}</p></div>
+              <div key={title} className="flex gap-3 border-t border-[#153B50]/10 pt-5 first:border-0 first:pt-0">
+                <span className="mt-0.5 text-[#E6B85C]"><Icon name="check" size={18} /></span>
+                <div><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-6 text-[#F4EBDD]/60">{text}</p></div>
               </div>
             ))}
           </div>
@@ -658,7 +670,7 @@ function Wellness() {
         <div>
           <p className="eyebrow">After approval</p>
           <h2 className="mt-2 font-serif text-2xl">Safety monitoring never stops</h2>
-          <p className="mt-2 text-sm text-[#697970]">Researchers and regulators continue reviewing real-world reports to identify rare or long-term effects.</p>
+          <p className="mt-2 text-sm text-[#283746]">Researchers and regulators continue reviewing real-world reports to identify rare or long-term effects.</p>
         </div>
         <button className="secondary-button shrink-0"><Icon name="book" size={18} /> Explore trial phases</button>
       </section>
@@ -712,7 +724,7 @@ function HistoryTopicPage({ page }: { page: HistoryTopicPageId }) {
       <section className="mb-8 max-w-3xl">
         <p className="eyebrow">History of medicine</p>
         <h1 className="page-title mt-3">{title}</h1>
-        <p className="mt-5 text-lg leading-8 text-[#64766e]">{description}</p>
+        <p className="mt-5 text-lg leading-8 text-[#283746]">{description}</p>
       </section>
       {page === "caveman-ancient-medicine" ? (
         <AncientMedicineContent />
@@ -720,9 +732,9 @@ function HistoryTopicPage({ page }: { page: HistoryTopicPageId }) {
         <MedievalMedicineContent />
       ) : (
         <article className="content-card max-w-3xl">
-          <span className="icon-box bg-[#e2edce] text-[#375743]"><Icon name="book" /></span>
+          <span className="icon-box bg-[#F4EBDD] text-[#153B50]"><Icon name="book" /></span>
           <h2 className="mt-5 font-serif text-2xl">Explore this topic</h2>
-          <p className="mt-3 text-sm leading-6 text-[#687870]">
+          <p className="mt-3 text-sm leading-6 text-[#283746]">
             This section introduces key ideas and milestones. Historical accounts can vary, so consult trusted educational and health sources for more detail.
           </p>
         </article>
@@ -734,12 +746,12 @@ function HistoryTopicPage({ page }: { page: HistoryTopicPageId }) {
 function MedievalMedicineContent() {
   const plagueTreatments = [
     ["Herbal mixtures", "Plants and herbs were used in attempts to treat the illness."],
-    ["Bloodletting", "Doctors removed blood because they believed illness came from an imbalance in the body’s four humours."],
+    ["Bloodletting", "Doctors removed blood because they believed illness came from an imbalance in the body's four humours."],
     ["Sweet-smelling herbs", "People carried fragrant plants, believing pleasant smells could protect them from disease."],
   ];
   const beliefs = [
     ["Witches and magic", "Some people attributed illness to witchcraft, evil spirits, or punishment from God. Accusations of using magic could put people at risk."],
-    ["Old wives’ tales", "Traditional remedies passed through generations varied: some, such as honey on wounds, had useful properties, while others were ineffective."],
+    ["Old wives' tales", "Traditional remedies passed through generations varied: some, such as honey on wounds, had useful properties, while others were ineffective."],
     ["Astrology", "Some doctors consulted the positions of planets and stars to choose when to carry out treatments or procedures."],
     ["Religious beliefs", "People prayed to saints, visited shrines, sought help from priests, and took part in religious activities for healing or protection."],
     ["The four humours", "Doctors believed health depended on balancing blood, phlegm, yellow bile, and black bile. This idea influenced treatments such as bloodletting."],
@@ -765,10 +777,10 @@ function MedievalMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Medicine in the Middle Ages</p>
         <h2 className="mt-2 font-serif text-2xl">How Did People Understand and Treat Illness in the Middle Ages?</h2>
-        <p className="mt-4 text-sm leading-7 text-[#687870]">
+        <p className="mt-4 text-sm leading-7 text-[#283746]">
           Medical knowledge was limited, and people had little understanding of how diseases spread. Without modern science, antibiotics, or effective treatments, they relied on traditional remedies, religious beliefs, and local healers.
         </p>
-        <p className="mt-3 text-sm leading-7 text-[#687870]">
+        <p className="mt-3 text-sm leading-7 text-[#283746]">
           The Black Death, beliefs about illness, and the work of barber-surgeons were important parts of medieval medicine.
         </p>
       </article>
@@ -776,23 +788,23 @@ function MedievalMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">The plague</p>
         <h2 className="section-title mt-2">The Black Death</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
-          The Black Death was one of history’s most devastating pandemics. It spread across Europe between 1347 and 1351, killing approximately one-third to one-half of Europe’s population and transforming communities across the continent.
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
+          The Black Death was one of history's most devastating pandemics. It spread across Europe between 1347 and 1351, killing approximately one-third to one-half of Europe's population and transforming communities across the continent.
         </p>
       </article>
 
       <article className="content-card">
         <p className="eyebrow">Causes and spread</p>
         <h2 className="section-title mt-2">What Caused the Black Death?</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
           The plague is caused by the bacterium <em>Yersinia pestis</em>. It can spread through infected fleas, often carried by rodents. Pneumonic plague can also spread between people through respiratory droplets.
         </p>
       </article>
 
       <article className="content-card">
         <p className="eyebrow">Limits of medieval knowledge</p>
-        <h2 className="section-title mt-2">Why Couldn’t Medieval Doctors Stop It?</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
+        <h2 className="section-title mt-2">Why Couldn't Medival Doctors Stop It?</h2>
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
           Medieval doctors did not know about bacteria or germs, so they could not identify the cause of plague or understand how infection spread. As a result, they had few effective ways to prevent it.
         </p>
       </article>
@@ -802,13 +814,13 @@ function MedievalMedicineContent() {
         <h2 className="section-title mt-2">What Treatments Were Used?</h2>
         <div className="mt-5 grid gap-3 md:grid-cols-3">
           {plagueTreatments.map(([name, text]) => (
-            <article key={name} className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-              <h3 className="font-semibold text-[#345247]">{name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+            <article key={name} className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+              <h3 className="font-semibold text-[#153B50]">{name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
             </article>
           ))}
         </div>
-        <p className="mt-4 text-sm leading-6 text-[#687870]">
+        <p className="mt-4 text-sm leading-6 text-[#283746]">
           These practices did not reliably cure plague because they did not target the bacterial infection.
         </p>
       </article>
@@ -816,14 +828,14 @@ function MedievalMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Beliefs and explanations</p>
         <h2 className="section-title mt-2">Superstitions, Traditions, and Religion</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
           Without scientific explanations for disease, superstition, religion, and traditional beliefs shaped how many people understood and responded to illness.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {beliefs.map(([name, text]) => (
-            <article key={name} className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-              <h3 className="font-semibold text-[#345247]">{name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+            <article key={name} className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+              <h3 className="font-semibold text-[#153B50]">{name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
             </article>
           ))}
         </div>
@@ -832,21 +844,21 @@ function MedievalMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Medical practitioners</p>
         <h2 className="section-title mt-2">Barber-Surgeons</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
           Barber-surgeons combined hairdressing with practical medical procedures. They provided care, especially where physicians were unavailable or unaffordable, and handled sharp instruments for minor operations and treatments.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {barberSurgeonProcedures.map((procedure) => (
-            <div key={procedure} className="rounded-xl border border-[#e1e7e1] bg-[#fafbf8] p-4 text-sm leading-6 text-[#687870]">{procedure}</div>
+            <div key={procedure} className="rounded-xl border border-[#153B50] bg-[#F4EBDD] p-4 text-sm leading-6 text-[#283746]">{procedure}</div>
           ))}
         </div>
       </article>
 
       <article className="content-card">
         <p className="eyebrow">A familiar symbol</p>
-        <h2 className="section-title mt-2">The Barber’s Pole</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
-          The traditional barber’s pole recalls the connection between barbering and procedures such as bloodletting. Red is traditionally associated with blood, and white with bandages.
+        <h2 className="section-title mt-2">The Barber's Pole</h2>
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
+          The traditional barber's pole recalls the connection between barbering and procedures such as bloodletting. Red is traditionally associated with blood, and white with bandages.
         </p>
       </article>
 
@@ -859,25 +871,25 @@ function MedievalMedicineContent() {
             ["Infection", "Germs and sterilisation were not understood, making infection a serious risk."],
             ["Limited knowledge", "Restricted medical understanding meant injuries could not always be treated successfully."],
           ].map(([name, text]) => (
-            <article key={name} className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-              <h3 className="font-semibold text-[#345247]">{name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+            <article key={name} className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+              <h3 className="font-semibold text-[#153B50]">{name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
             </article>
           ))}
         </div>
-        <p className="mt-4 text-sm leading-6 text-[#687870]">Despite these limitations, barber-surgeons provided important practical services to medieval communities.</p>
+        <p className="mt-4 text-sm leading-6 text-[#283746]">Despite these limitations, barber-surgeons provided important practical services to medieval communities.</p>
       </article>
 
       <article className="content-card">
         <p className="eyebrow">Then and now</p>
         <h2 className="section-title mt-2">How Did Medieval Medicine Compare to Modern Medicine?</h2>
-        <div className="mt-5 overflow-hidden rounded-2xl border border-[#dfe5df]">
-          <div className="grid grid-cols-[0.8fr_1fr_1fr] gap-3 bg-[#f3f6f0] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#526c5f]">
+        <div className="mt-5 overflow-hidden rounded-2xl border border-[#153B50]">
+          <div className="grid grid-cols-[0.8fr_1fr_1fr] gap-3 bg-[#F4EBDD] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#283746]">
             <span>Topic</span><span>Medieval medicine</span><span>Modern medicine</span>
           </div>
           {comparison.map(([topic, medieval, modern]) => (
-            <div key={topic} className="grid grid-cols-[0.8fr_1fr_1fr] gap-3 border-t border-[#e5eae5] px-4 py-3 text-sm leading-5 text-[#687870]">
-              <span className="font-semibold text-[#345247]">{topic}</span><span>{medieval}</span><span>{modern}</span>
+            <div key={topic} className="grid grid-cols-[0.8fr_1fr_1fr] gap-3 border-t border-[#153B50] px-4 py-3 text-sm leading-5 text-[#283746]">
+              <span className="font-semibold text-[#153B50]">{topic}</span><span>{medieval}</span><span>{modern}</span>
             </div>
           ))}
         </div>
@@ -886,10 +898,10 @@ function MedievalMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Lasting influence</p>
         <h2 className="section-title mt-2">The Legacy of Medieval Medicine</h2>
-        <p className="mt-3 text-sm leading-7 text-[#687870]">
+        <p className="mt-3 text-sm leading-7 text-[#283746]">
           Medieval medicine was limited by a lack of scientific knowledge, but the period remains important to healthcare history. The Black Death showed the devastating effects of infectious disease, traditional beliefs shaped explanations of illness, and barber-surgeons developed practical skills that contributed to the future of surgery.
         </p>
-        <p className="mt-3 text-sm leading-7 text-[#687870]">
+        <p className="mt-3 text-sm leading-7 text-[#283746]">
           Over time, observation, scientific discoveries, and a better understanding of disease transformed medicine. Medieval practices show how people tried to fight illness before modern science reshaped healthcare.
         </p>
       </article>
@@ -919,10 +931,10 @@ function AncientMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Ancient medicine</p>
         <h2 className="mt-2 font-serif text-2xl">How Did Ancient Civilisations Use Natural Ingredients to Treat Illness?</h2>
-        <p className="mt-4 text-sm leading-7 text-[#687870]">
+        <p className="mt-4 text-sm leading-7 text-[#283746]">
           Long before modern medicine existed, ancient civilisations relied on natural ingredients such as plants, oils, honey, and tree extracts to treat illnesses and injuries. Ancient Egyptian and Greek healers used observations, knowledge of nature, and traditional beliefs to create remedies.
         </p>
-        <p className="mt-3 text-sm leading-7 text-[#687870]">
+        <p className="mt-3 text-sm leading-7 text-[#283746]">
           Many ingredients had genuine medicinal properties, and some are still recognised for medical uses today.
         </p>
       </article>
@@ -930,12 +942,19 @@ function AncientMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Ancient Egypt</p>
         <h2 className="section-title mt-2">Ancient Egyptian Medicine</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
           Egyptian healers used ingredients available in their surroundings to treat illness, soothe injuries, and support general health.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {egyptianIngredients.map(([name, text]) => (
-            <article key={name} className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
+            <article key={name} className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+              {name === "Garlic and Onions" && (
+                <img
+                  src="/garlic_onion.webp"
+                  alt="Garlic and onions"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
               {name === "Honey" && (
                 <img
                   src="/honey.webp"
@@ -943,8 +962,36 @@ function AncientMedicineContent() {
                   className="mb-4 aspect-video w-full rounded-xl object-cover"
                 />
               )}
-              <h3 className="font-semibold text-[#345247]">{name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+              {name === "Aloe Vera" && (
+                <img
+                  src="/aloe_vera.webp"
+                  alt="Aloe vera"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Castor Oil" && (
+                <img
+                  src="/castor_oil.webp"
+                  alt="Castor oil"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Willow and Other Plants" && (
+                <img
+                  src="/willow.webp"
+                  alt="Willow"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Tree Resins" && (
+                <img
+                  src="/tree_resin.jpg"
+                  alt="Tree resin"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              <h3 className="font-semibold text-[#153B50]">{name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
             </article>
           ))}
         </div>
@@ -953,14 +1000,42 @@ function AncientMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Ancient Greece</p>
         <h2 className="section-title mt-2">Ancient Greek Medicine</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">
+        <p className="mt-3 text-sm leading-6 text-[#283746]">
           Greek remedies drew on traditional knowledge and observations of how plants affected the body.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {greekIngredients.map(([name, text]) => (
-            <article key={name} className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-              <h3 className="font-semibold text-[#345247]">{name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+            <article key={name} className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+              {name === "Garlic" && (
+                <img
+                  src="/garlic.webp"
+                  alt="Garlic"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Opium Poppy" && (
+                <img
+                  src="/opium_poppy.webp"
+                  alt="Opium poppy"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Willow Bark and Leaves" && (
+                <img
+                  src="/willow.webp"
+                  alt="Willow bark and leaves"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Wormwood" && (
+                <img
+                  src="/wormwood.webp"
+                  alt="Wormwood"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              <h3 className="font-semibold text-[#153B50]">{name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
             </article>
           ))}
         </div>
@@ -969,7 +1044,7 @@ function AncientMedicineContent() {
       <article className="content-card">
         <p className="eyebrow">Preparation</p>
         <h2 className="section-title mt-2">How Were Ancient Remedies Made?</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">Ingredients were often prepared in several ways:</p>
+        <p className="mt-3 text-sm leading-6 text-[#283746]">Ingredients were often prepared in several ways:</p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {[
             "Crushed or ground into powders and pastes.",
@@ -978,10 +1053,10 @@ function AncientMedicineContent() {
             "Combined with honey, oils, and fats.",
             "Made into ointments and wound dressings.",
           ].map((item) => (
-            <li key={item} className="rounded-xl border border-[#e1e7e1] bg-[#fafbf8] p-4 text-sm leading-6 text-[#687870]">{item}</li>
+            <li key={item} className="rounded-xl border border-[#153B50] bg-[#F4EBDD] p-4 text-sm leading-6 text-[#283746]">{item}</li>
           ))}
         </ul>
-        <p className="mt-4 text-sm leading-6 text-[#687870]">These preparations were used to treat illness, soothe injuries, and relieve pain.</p>
+        <p className="mt-4 text-sm leading-6 text-[#283746]">These preparations were used to treat illness, soothe injuries, and relieve pain.</p>
       </article>
 
       <article className="content-card">
@@ -995,9 +1070,9 @@ function AncientMedicineContent() {
             ["Traditional knowledge", "Practices and remedies were passed down through generations."],
             ["Religious beliefs", "Spiritual beliefs influenced how people understood illness and healing."],
           ].map(([name, text]) => (
-            <article key={name} className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-              <h3 className="font-semibold text-[#345247]">{name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+            <article key={name} className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+              <h3 className="font-semibold text-[#153B50]">{name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
             </article>
           ))}
         </div>
@@ -1007,22 +1082,22 @@ function AncientMedicineContent() {
         <p className="eyebrow">Recorded knowledge</p>
         <h2 className="section-title mt-2">How Did Ancient Medicine Develop?</h2>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
-          <article className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-            <h3 className="font-semibold text-[#345247]">Ancient Egypt</h3>
-            <p className="mt-2 text-sm leading-6 text-[#687870]">Medical papyri, including the Ebers Papyrus, recorded hundreds of remedies and treatments, providing evidence of Egyptian approaches to illness and injury.</p>
+          <article className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+            <h3 className="font-semibold text-[#153B50]">Ancient Egypt</h3>
+            <p className="mt-2 text-sm leading-6 text-[#283746]">Medical papyri, including the Ebers Papyrus, recorded hundreds of remedies and treatments, providing evidence of Egyptian approaches to illness and injury.</p>
           </article>
-          <article className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-            <h3 className="font-semibold text-[#345247]">Ancient Greece</h3>
-            <p className="mt-2 text-sm leading-6 text-[#687870]">Physicians such as Hippocrates encouraged observing symptoms and studying natural causes, helping make approaches to illness more systematic.</p>
+          <article className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+            <h3 className="font-semibold text-[#153B50]">Ancient Greece</h3>
+            <p className="mt-2 text-sm leading-6 text-[#283746]">Physicians such as Hippocrates encouraged observing symptoms and studying natural causes, helping make approaches to illness more systematic.</p>
           </article>
         </div>
-        <p className="mt-4 text-sm leading-6 text-[#687870]">Recording and sharing experience helped shape later medical practices.</p>
+        <p className="mt-4 text-sm leading-6 text-[#283746]">Recording and sharing experience helped shape later medical practices.</p>
       </article>
 
       <article className="content-card">
         <p className="eyebrow">Evidence and risk</p>
         <h2 className="section-title mt-2">Did Ancient Remedies Actually Work?</h2>
-        <p className="mt-3 text-sm leading-6 text-[#687870]">Some ancient remedies contained ingredients with medicinal properties, while others were ineffective or potentially harmful.</p>
+        <p className="mt-3 text-sm leading-6 text-[#283746]">Some ancient remedies contained ingredients with medicinal properties, while others were ineffective or potentially harmful.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {[
             ["Honey", "Has antibacterial properties and is still used in certain modern wound dressings."],
@@ -1030,22 +1105,50 @@ function AncientMedicineContent() {
             ["Willow", "Contains compounds related to those used in the development of aspirin."],
             ["Opium-based remedies", "Could relieve pain but carried serious risks, including addiction and harm."],
           ].map(([name, text]) => (
-            <article key={name} className="rounded-2xl border border-[#e1e7e1] bg-[#fafbf8] p-4">
-              <h3 className="font-semibold text-[#345247]">{name}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#687870]">{text}</p>
+            <article key={name} className="rounded-2xl border border-[#153B50] bg-[#F4EBDD] p-4">
+              {name === "Honey" && (
+                <img
+                  src="/honey.webp"
+                  alt="Honey"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Aloe Vera" && (
+                <img
+                  src="/aloe_vera.webp"
+                  alt="Aloe vera"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Willow" && (
+                <img
+                  src="/willow.webp"
+                  alt="Willow"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {name === "Opium-based remedies" && (
+                <img
+                  src="/opium_poppy.webp"
+                  alt="Opium poppy"
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              <h3 className="font-semibold text-[#153B50]">{name}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#283746]">{text}</p>
             </article>
           ))}
         </div>
-        <p className="mt-4 text-sm leading-6 text-[#687870]">Ancient healers had valuable knowledge but lacked modern scientific methods to properly test treatments for safety and effectiveness.</p>
+        <p className="mt-4 text-sm leading-6 text-[#283746]">Ancient healers had valuable knowledge but lacked modern scientific methods to properly test treatments for safety and effectiveness.</p>
       </article>
 
       <article className="content-card">
         <p className="eyebrow">Lasting influence</p>
         <h2 className="section-title mt-2">The Legacy of Ancient Medicine</h2>
-        <p className="mt-3 text-sm leading-7 text-[#687870]">
+        <p className="mt-3 text-sm leading-7 text-[#283746]">
           Ancient Egyptian and Greek medicine contributed to the development of medical knowledge. Their use of natural ingredients, careful observations, and recorded treatments helped lay foundations for later practices.
         </p>
-        <p className="mt-3 text-sm leading-7 text-[#687870]">
+        <p className="mt-3 text-sm leading-7 text-[#283746]">
           Although modern medicine has developed significantly, some ingredients first used in ancient times are still recognised for medicinal properties. Ancient medicine shows how people used the natural world to understand illness, treat injuries, and improve health long before modern science existed.
         </p>
       </article>
