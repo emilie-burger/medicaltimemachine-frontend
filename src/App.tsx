@@ -103,6 +103,7 @@ function formatCurrentDate() {
 type StoredAccount = {
   email: string;
   firstName?: string;
+  joinedAt?: string;
   salt: string;
   passwordHash: string;
 };
@@ -117,6 +118,8 @@ function isStoredAccount(value: unknown): value is StoredAccount {
     "email" in value &&
     typeof value.email === "string" &&
     (!("firstName" in value) || typeof value.firstName === "string") &&
+    (!("joinedAt" in value) ||
+      (typeof value.joinedAt === "string" && !Number.isNaN(Date.parse(value.joinedAt)))) &&
     "salt" in value &&
     typeof value.salt === "string" &&
     "passwordHash" in value &&
@@ -195,7 +198,7 @@ function hashesMatch(first: string, second: string): boolean {
   return difference === 0;
 }
 
-async function createLocalAccount(firstName: string, email: string, password: string) {
+async function createLocalAccount(firstName: string, email: string, password: string): Promise<StoredAccount> {
   const normalizedFirstName = firstName.trim();
   if (!normalizedFirstName) {
     throw new Error("Enter your first name.");
@@ -208,10 +211,17 @@ async function createLocalAccount(firstName: string, email: string, password: st
   }
 
   const credentials = await hashPassword(password);
-  saveAccounts([...accounts, { firstName: normalizedFirstName, email: normalizedEmail, ...credentials }]);
+  const account = {
+    firstName: normalizedFirstName,
+    email: normalizedEmail,
+    joinedAt: new Date().toISOString(),
+    ...credentials,
+  };
+  saveAccounts([...accounts, account]);
+  return account;
 }
 
-async function verifyLocalAccount(email: string, password: string) {
+async function verifyLocalAccount(email: string, password: string): Promise<StoredAccount> {
   const normalizedEmail = email.trim().toLowerCase();
   const account = loadAccounts().find((savedAccount) => savedAccount.email === normalizedEmail);
   if (!account) throw new Error("Email or password is incorrect.");
@@ -221,7 +231,7 @@ async function verifyLocalAccount(email: string, password: string) {
     throw new Error("Email or password is incorrect.");
   }
 
-  return account.firstName || "Member";
+  return account;
 }
 
 function Login({
@@ -451,12 +461,14 @@ function Shell({
   page,
   setPage,
   firstName,
+  joinedAt,
   onLogout,
   children,
 }: {
   page: Page;
   setPage: (page: Page) => void;
   firstName: string;
+  joinedAt?: string;
   onLogout: () => void;
   children: ReactNode;
 }) {
@@ -518,7 +530,11 @@ function Shell({
           <div className="ml-auto flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold">{firstName}</p>
-              <p className="text-xs text-[#283746]">Member since 2024</p>
+              <p className="text-xs text-[#283746]">
+                {joinedAt
+                  ? `Member since ${new Date(joinedAt).toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" })}`
+                  : "Join date unavailable"}
+              </p>
             </div>
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4EBDD] text-sm font-bold">{firstName.charAt(0).toUpperCase()}</div>
           </div>
@@ -529,15 +545,32 @@ function Shell({
   );
 }
 
-function Dashboard({ navigate }: { navigate: (page: Page) => void }) {
+function Dashboard({
+  navigate,
+  firstName,
+  isNewUser,
+}: {
+  navigate: (page: Page) => void;
+  firstName: string;
+  isNewUser: boolean;
+}) {
   return (
-    <article className="content-card">
-      <div className="card-heading">
-        <div><p className="eyebrow">Explore history</p><h2 className="section-title">Medicine through the ages</h2></div>
-      </div>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-        {navItems.filter((item) => item.page !== "dashboard").map((item) => (
-          <li key={item.page} className={item.page === "caveman-ancient-medicine" ? "relative" : ""}>
+    <>
+      <h1 className="page-title mb-6">{isNewUser ? "Welcome" : "Welcome back"}, {firstName}</h1>
+      <article className="content-card">
+        <div className="card-heading">
+          <div><p className="eyebrow">Explore history</p><h2 className="section-title">Medicine through the ages</h2></div>
+        </div>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {navItems.filter((item) => item.page !== "dashboard").map((item) => (
+          <li
+            key={item.page}
+            className={
+              item.page === "caveman-ancient-medicine" || item.page === "medieval-medicine"
+                ? "relative"
+                : ""
+            }
+          >
             <button
               type="button"
               onClick={() => navigate(item.page)}
@@ -553,15 +586,28 @@ function Dashboard({ navigate }: { navigate: (page: Page) => void }) {
                     className="h-24 w-32 shrink-0 rounded-lg border border-[#153B50] object-cover"
                   />
                   <span className="text-base leading-7 text-[#283746]">
-                    - Learn about different natural ingredients used in ancient Greece and Egypt and how they were used.
+                    Learn about different natural ingredients used in ancient Greece and Egypt and how they were used.
+                  </span>
+                </span>
+              )}
+              {item.page === "medieval-medicine" && (
+                <span className="pointer-events-none absolute left-0 top-[calc(100%+10px)] z-30 flex w-[min(420px,calc(100vw-40px))] scale-95 items-center gap-5 rounded-xl border border-[#153B50] bg-[#F4EBDD] p-5 text-left opacity-0 shadow-lg transition-all duration-200 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 sm:left-auto sm:right-[calc(100%+10px)] sm:top-0 sm:w-[420px]">
+                  <img
+                    src="/old_wives_tales.webp"
+                    alt="Old wives' tales"
+                    className="h-24 w-32 shrink-0 rounded-lg border border-[#153B50] object-cover"
+                  />
+                  <span className="text-base leading-7 text-[#283746]">
+                    Explore medieval medicine, including the Barber’s pole, old wives' tales and the Black Death, as well as the comparisons between medieval medicine and modern-day medicine.
                   </span>
                 </span>
               )}
             </button>
-          </li>
-        ))}
-      </ul>
-    </article>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </>
   );
 }
 
@@ -1161,6 +1207,8 @@ function AncientMedicineContent() {
 export default function App() {
   const [signedIn, setSignedIn] = useState(false);
   const [firstName, setFirstName] = useState("");
+  const [joinedAt, setJoinedAt] = useState<string>();
+  const [isNewUser, setIsNewUser] = useState(false);
   const [page, setPage] = useState<Page>("dashboard");
   const [authMode, setAuthMode] = useState<"sign-in" | "create-account">("sign-in");
 
@@ -1168,8 +1216,10 @@ export default function App() {
     return (
       <CreateAccount
         onCreateAccount={async (firstName, email, password) => {
-          await createLocalAccount(firstName, email, password);
-          setFirstName(firstName.trim());
+          const account = await createLocalAccount(firstName, email, password);
+          setFirstName(account.firstName ?? "Member");
+          setJoinedAt(account.joinedAt);
+          setIsNewUser(true);
           setSignedIn(true);
           setPage("dashboard");
         }}
@@ -1182,7 +1232,10 @@ export default function App() {
     return (
       <Login
         onLogin={async (email, password) => {
-          setFirstName(await verifyLocalAccount(email, password));
+          const account = await verifyLocalAccount(email, password);
+          setFirstName(account.firstName || "Member");
+          setJoinedAt(account.joinedAt);
+          setIsNewUser(false);
           setSignedIn(true);
         }}
         onCreateAccount={() => setAuthMode("create-account")}
@@ -1195,12 +1248,14 @@ export default function App() {
       page={page}
       setPage={setPage}
       firstName={firstName}
+      joinedAt={joinedAt}
       onLogout={() => {
         setSignedIn(false);
         setFirstName("");
+        setJoinedAt(undefined);
       }}
     >
-      {page === "dashboard" && <Dashboard navigate={setPage} />}
+      {page === "dashboard" && <Dashboard navigate={setPage} firstName={firstName} isNewUser={isNewUser} />}
       {page === "modern-medicine-technology" && <Medications />}
       {page === "historical-breakthroughs" && <Wellness />}
       {page !== "dashboard" && page !== "modern-medicine-technology" && page !== "historical-breakthroughs" && (
