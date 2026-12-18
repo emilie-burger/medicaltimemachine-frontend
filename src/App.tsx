@@ -611,8 +611,8 @@ function Dashboard({
       <h1 className="page-title mb-6">{isNewUser ? "Welcome" : "Welcome back"}, {firstName}</h1>
       <section className="mb-6 grid grid-cols-[86px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[minmax(130px,190px)_minmax(0,1fr)] sm:gap-5" aria-label="Your learning activity">
         <img
-          src="/doctor_monkey_transparent.png"
-          alt="A cartoon monkey doctor"
+          src="/monkey_waving.png"
+          alt="A waving cartoon monkey"
           className="mx-auto w-full max-w-[190px] object-contain"
         />
         <div className="grid min-w-0 gap-3">
@@ -1275,6 +1275,104 @@ function IngredientCarousel({
   );
 }
 
+type QuizQuestion = { question: string; options: string[]; answer: number };
+
+const ancientMedicineQuestions: QuizQuestion[] = [
+  { question: "What did ancient civilisations use to treat illnesses before modern medicine existed?", options: ["Plastic and chemicals", "Plants, oils, honey and tree extracts", "Modern tablets", "Machines"], answer: 1 },
+  { question: "Which two ancient civilisations used natural ingredients for medicine?", options: ["Roman and Chinese", "Egyptian and Greek", "Egyptian and Roman", "Greek and Indian"], answer: 1 },
+  { question: "Which common foods did ancient Egyptian healers use medicinally?", options: ["Potatoes and tomatoes", "Garlic and onions", "Rice and beans", "Apples and oranges"], answer: 1 },
+  { question: "What was garlic traditionally used to treat in ancient Greece?", options: ["Broken bones", "Digestive problems and intestinal parasites", "Head injuries", "Eye infections"], answer: 1 },
+  { question: "How were some ancient remedies prepared?", options: ["Crushed into powders and pastes", "Frozen into ice", "Turned into plastic", "Made into metal objects"], answer: 0 },
+  { question: "What could ingredients be boiled in to create medicinal drinks?", options: ["Oil", "Water", "Sand", "Wood"], answer: 1 },
+  { question: "Which ingredient was sometimes mixed with ancient remedies?", options: ["Honey", "Petrol", "Plastic", "Soap"], answer: 0 },
+  { question: "Why did ancient healers choose certain ingredients?", options: ["They were expensive", "They were easy to find locally", "They looked attractive", "They were always imported"], answer: 1 },
+  { question: "What helped ancient healers decide whether a remedy worked?", options: ["Guessing", "Observation and experience", "Computers", "Modern technology"], answer: 1 },
+  { question: "How was traditional medical knowledge passed down?", options: ["Television", "Through generations", "The internet", "Newspapers"], answer: 1 },
+  { question: "What was the Ebers Papyrus?", options: ["A collection of Egyptian medical records", "A Greek weapon", "A type of plant", "A medicinal drink"], answer: 0 },
+  { question: "Which Greek physician encouraged observing symptoms and natural causes?", options: ["Aristotle", "Hippocrates", "Alexander", "Socrates"], answer: 1 },
+  { question: "Which natural ingredient has antibacterial properties?", options: ["Honey", "Sand", "Wood", "Plastic"], answer: 0 },
+  { question: "Which plant can soothe some skin irritations and minor burns?", options: ["Garlic", "Willow", "Aloe vera", "Onion"], answer: 2 },
+  { question: "Which plant contains compounds related to those used to develop aspirin?", options: ["Aloe vera", "Willow", "Garlic", "Poppy"], answer: 1 },
+  { question: "What was one serious risk of opium-based remedies?", options: ["Addiction", "Improved eyesight", "Stronger bones", "Better hearing"], answer: 0 },
+  { question: "Why couldn't ancient healers properly test all their remedies?", options: ["They had no natural ingredients", "They lacked modern scientific methods", "They didn't want to help", "There were no illnesses"], answer: 1 },
+  { question: "What did ancient remedies help treat?", options: ["Only broken bones", "Illnesses, injuries and pain", "Only skin conditions", "Only stomach problems"], answer: 1 },
+  { question: "What helped make Greek medicine more systematic?", options: ["Observing symptoms and natural causes", "Using magic alone", "Avoiding natural ingredients", "Ignoring illnesses"], answer: 0 },
+  { question: "What is one lasting influence of ancient medicine?", options: ["It helped lay foundations for later practices", "It replaced all modern medicine", "It stopped people getting sick", "It invented computers"], answer: 0 },
+  { question: "What were ointments mainly used for?", options: ["Treating injuries and soothing the body", "Building houses", "Cooking food", "Making clothes"], answer: 0 },
+  { question: "What influenced how ancient people understood illness and healing?", options: ["Religious beliefs", "Computers", "Electricity", "Television"], answer: 0 },
+  { question: "What did ancient healers often do with remedies that appeared to work?", options: ["Stopped using them", "Used them again", "Threw them away", "Hid them"], answer: 1 },
+  { question: "What could ancient remedies be mixed with besides water?", options: ["Wine", "Petrol", "Paint", "Plastic"], answer: 0 },
+  { question: "What does ancient medicine show about early communities?", options: ["They ignored illness", "They used nature and shared knowledge", "They only relied on magic", "They had modern hospitals"], answer: 1 },
+  { question: "Ancient civilisations used natural ingredients to treat illness before modern medicine.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient Egyptian healers used garlic and onions for general health.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient Greek healers used garlic for digestive problems.", options: ["True", "False"], answer: 0 },
+  { question: "All ancient remedies were safe and effective.", options: ["True", "False"], answer: 1 },
+  { question: "Some ancient remedies were made by crushing ingredients into powders and pastes.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient healers never used honey in their preparations.", options: ["True", "False"], answer: 1 },
+  { question: "Religious beliefs influenced how ancient people understood illness and healing.", options: ["True", "False"], answer: 0 },
+  { question: "The Ebers Papyrus recorded hundreds of remedies and treatments.", options: ["True", "False"], answer: 0 },
+  { question: "Hippocrates encouraged people to ignore symptoms.", options: ["True", "False"], answer: 1 },
+  { question: "Honey is still used in certain modern wound dressings.", options: ["True", "False"], answer: 0 },
+  { question: "Willow contains compounds related to those used in developing aspirin.", options: ["True", "False"], answer: 0 },
+  { question: "Opium-based remedies could relieve pain but also carried serious risks.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient healers had access to the same scientific testing methods we have today.", options: ["True", "False"], answer: 1 },
+  { question: "Experience helped ancient healers decide which remedies to use again.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient medicine had no influence on later medical practices.", options: ["True", "False"], answer: 1 },
+  { question: "Ancient healers sometimes combined natural ingredients with oils and fats.", options: ["True", "False"], answer: 0 },
+  { question: "Aloe vera can soothe some minor burns and skin irritations.", options: ["True", "False"], answer: 0 },
+  { question: "Opium-based remedies were completely harmless.", options: ["True", "False"], answer: 1 },
+  { question: "Ancient Greek medicine was influenced by observations of how plants affected the body.", options: ["True", "False"], answer: 0 },
+  { question: "Medical knowledge was sometimes recorded and shared to help future generations.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient Egyptians used the Ebers Papyrus to record medical knowledge.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient remedies were only used for illnesses and never injuries.", options: ["True", "False"], answer: 1 },
+  { question: "Some natural ingredients used in ancient times are still recognised for medicinal properties.", options: ["True", "False"], answer: 0 },
+  { question: "Ancient healers understood every possible risk of the ingredients they used.", options: ["True", "False"], answer: 1 },
+  { question: "Ancient medicine helped people understand illness before modern science existed.", options: ["True", "False"], answer: 0 },
+];
+
+function AncientMedicineQuiz() {
+  const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [current, setCurrent] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
+  useEffect(() => {
+    startQuiz();
+  }, []);
+  const startQuiz = () => {
+    const shuffled = [...ancientMedicineQuestions];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    setQuestions(shuffled.slice(0, 5));
+    setCurrent(0);
+    setScore(0);
+    setSelected(null);
+    setFinished(false);
+  };
+  const question = questions[current];
+
+  return (
+    <article className="content-card" aria-live="polite">
+      <p className="eyebrow">Test your knowledge</p>
+      <h2 className="section-title mt-2">Ancient Medicine Quiz</h2>
+      {!questions.length ? (
+        <div className="mt-4"><p className="text-sm leading-6 text-[#283746]">Take five randomly selected questions from the 50-question quiz.</p><button type="button" onClick={startQuiz} className="mt-4 rounded-xl bg-[#153B50] px-5 py-3 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">Start quiz</button></div>
+      ) : finished ? (
+        <div className="mt-5"><p className="text-xl font-semibold text-[#153B50]">You scored {score} out of 5!</p><button type="button" onClick={startQuiz} className="mt-4 rounded-xl bg-[#153B50] px-5 py-3 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">Try another five</button></div>
+      ) : question ? (
+        <div className="mt-5">
+          <p className="text-sm font-semibold text-[#8A5A24]">Question {current + 1} of 5</p>
+          <h3 className="mt-2 text-lg font-semibold leading-7 text-[#153B50]">{question.question}</h3>
+          <div className="mt-4 grid gap-2">{question.options.map((option, index) => <button key={option} type="button" disabled={selected !== null} onClick={() => { setSelected(index); if (index === question.answer) setScore((value) => value + 1); }} className={`rounded-xl border p-3 text-left text-sm transition ${selected === null ? "border-[#153B50]/20 bg-[#F4EBDD] text-[#283746] hover:border-[#153B50]" : index === question.answer ? "border-green-700 bg-green-50 text-green-900" : selected === index ? "border-red-700 bg-red-50 text-red-900" : "border-[#153B50]/10 bg-[#F4EBDD] text-[#283746]/70"}`}>{option}</button>)}</div>
+          {selected !== null && <div className="mt-4"><p className={`font-semibold ${selected === question.answer ? "text-green-800" : "text-red-800"}`}>{selected === question.answer ? "Correct!" : `Not quite. The correct answer is: ${question.options[question.answer]}`}</p><button type="button" onClick={() => { if (current === 4) setFinished(true); else setCurrent((value) => value + 1); setSelected(null); }} className="mt-4 rounded-xl bg-[#153B50] px-5 py-3 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">{current === 4 ? "See your score" : "Next question"}</button></div>}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
 function AncientMedicineContent() {
   const egyptianIngredients = [
     ["Garlic and Onions", "Used for various illnesses and general health. These common foods were believed to have healing properties."],
@@ -1453,6 +1551,7 @@ function AncientMedicineContent() {
       </article>
 
       <p className="medical-note">This content is for historical education and is not medical advice. Historical remedies should not be used as substitutes for evidence-based care.</p>
+      <AncientMedicineQuiz />
     </div>
   );
 }
