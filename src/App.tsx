@@ -1218,6 +1218,7 @@ function MedievalMedicineContent() {
         </p>
       </article>
       <p className="medical-note">This content describes historical beliefs and treatments for education. Do not use historical remedies in place of modern medical care.</p>
+      <MedievalMedicineQuiz />
     </div>
   );
 }
@@ -1330,6 +1331,59 @@ const ancientMedicineQuestions: QuizQuestion[] = [
   { question: "Ancient medicine helped people understand illness before modern science existed.", options: ["True", "False"], answer: 0 },
 ];
 
+const medievalMedicineQuestions: QuizQuestion[] = [
+  { question: "During which period did medieval medicine develop?", options: ["The Stone Age", "The Middle Ages", "The Renaissance", "The Modern Age"], answer: 1 },
+  { question: "What did people mainly rely on to treat illnesses during the Middle Ages?", options: ["Antibiotics", "Modern surgery", "Traditional remedies, religious beliefs and local healers", "Computers"], answer: 2 },
+  { question: "Why did medieval doctors struggle to treat diseases?", options: ["They had too many medicines", "They had limited medical knowledge", "They had modern technology", "They understood bacteria"], answer: 1 },
+  { question: "Between which years did the Black Death spread across Europe?", options: ["1200–1205", "1347–1351", "1400–1410", "1500–1505"], answer: 1 },
+  { question: "Approximately how much of Europe's population died during the Black Death?", options: ["One-tenth", "One-quarter", "One-third to one-half", "All of the population"], answer: 2 },
+  { question: "What bacterium causes the plague?", options: ["E. coli", "Yersinia pestis", "Salmonella", "Staphylococcus"], answer: 1 },
+  { question: "How was the plague commonly spread?", options: ["Through infected fleas carried by rodents", "Through drinking clean water", "Through eating fruit", "Through sunlight"], answer: 0 },
+  { question: "What animals often carried the infected fleas responsible for spreading plague?", options: ["Horses", "Cows", "Rodents", "Sheep"], answer: 2 },
+  { question: "How can pneumonic plague spread between people?", options: ["Through respiratory droplets", "Through sunlight", "Through touching plants", "Through eating vegetables"], answer: 0 },
+  { question: "Why couldn't medieval doctors identify the cause of plague?", options: ["They did not know about bacteria or germs", "They had too many doctors", "They refused to treat patients", "They had no hospitals"], answer: 0 },
+  { question: "What was bloodletting?", options: ["Giving someone water", "Removing blood from the body", "Cleaning a wound", "Giving someone medicine"], answer: 1 },
+  { question: "Why did medieval doctors practise bloodletting?", options: ["They believed illness came from an imbalance of the four humours", "They wanted to remove all infections", "They believed blood was poisonous", "They wanted to improve eyesight"], answer: 0 },
+  { question: "Which of these was one of the four humours?", options: ["Oxygen", "Blood", "Water", "Iron"], answer: 1 },
+  { question: "Which of the following was NOT one of the four humours?", options: ["Phlegm", "Yellow bile", "Black bile", "Oxygen"], answer: 3 },
+  { question: "Why did people carry sweet-smelling herbs during the plague?", options: ["They believed pleasant smells could protect them from disease", "They wanted to cook with them", "They believed herbs caused illness", "They used them only as decorations"], answer: 0 },
+  { question: "What did some people believe caused illnesses?", options: ["Witchcraft and evil spirits", "Computers", "Exercise", "Healthy food"], answer: 0 },
+  { question: "What did some medieval doctors use astrology for?", options: ["Choosing when to carry out treatments or procedures", "Making medicines taste better", "Building hospitals", "Performing blood tests"], answer: 0 },
+  { question: "How did religious beliefs influence medieval medicine?", options: ["People prayed to saints and visited shrines for healing", "People stopped believing in healing", "People only used surgery", "People ignored religion completely"], answer: 0 },
+  { question: "What were old wives' tales in medieval medicine?", options: ["Traditional remedies and beliefs passed down through generations", "Modern medical textbooks", "Scientific experiments", "Hospital rules"], answer: 0 },
+  { question: "What was a barber-surgeon?", options: ["Someone who only made medicines", "Someone who combined hairdressing with practical medical procedures", "Someone who studied stars", "Someone who only treated animals"], answer: 1 },
+  { question: "Which procedures could barber-surgeons perform?", options: ["Pulling teeth", "Bloodletting", "Treating wounds", "All of the above"], answer: 3 },
+  { question: "What could barber-surgeons do to broken bones?", options: ["Ignore them", "Set them", "Remove all the blood", "Turn them into medicine"], answer: 1 },
+  { question: "What does the red colour on a traditional barber's pole represent?", options: ["Water", "Blood", "Medicine", "Fire"], answer: 1 },
+  { question: "What does the white colour on a traditional barber's pole represent?", options: ["Bandages", "Bones", "Water", "Clothing"], answer: 0 },
+  { question: "Why were medieval operations extremely painful?", options: ["Modern anaesthetics were unavailable", "Doctors used too much water", "Patients were not allowed to move", "Medicines were too expensive"], answer: 0 },
+  { question: "Why was infection a serious risk during medieval surgery?", options: ["Germs and sterilisation were not understood", "Doctors used too many bandages", "There were too many hospitals", "Patients drank too much water"], answer: 0 },
+  { question: "Which type of medicine guides modern medical decisions?", options: ["Astrology", "Superstition", "Scientific evidence", "Magic"], answer: 2 },
+  { question: "What does modern medicine understand about infection?", options: ["Infection is caused by evil spirits", "Bacteria, viruses and germs can cause infection", "Infection is caused by astrology", "Infection is always bad luck"], answer: 1 },
+  { question: "Which is a modern improvement in surgery?", options: ["Bloodletting", "Astrology", "Anaesthesia and sterilisation", "Sweet-smelling herbs"], answer: 2 },
+  { question: "What is one important legacy of medieval medicine?", options: ["It helped develop practical medical and surgical skills", "It discovered computers", "It eliminated all diseases", "It replaced scientific medicine"], answer: 0 },
+  { question: "Medical knowledge during the Middle Ages was limited.", options: ["True", "False"], answer: 0 },
+  { question: "Medieval doctors understood how bacteria and germs spread diseases.", options: ["True", "False"], answer: 1 },
+  { question: "The Black Death spread across Europe between 1347 and 1351.", options: ["True", "False"], answer: 0 },
+  { question: "The Black Death killed approximately one-third to one-half of Europe's population.", options: ["True", "False"], answer: 0 },
+  { question: "The plague is caused by the bacterium Yersinia pestis.", options: ["True", "False"], answer: 0 },
+  { question: "Infected fleas carried by rodents helped spread the plague.", options: ["True", "False"], answer: 0 },
+  { question: "Medieval doctors had effective antibiotics to cure the plague.", options: ["True", "False"], answer: 1 },
+  { question: "Bloodletting was based on the belief that illness came from an imbalance in the four humours.", options: ["True", "False"], answer: 0 },
+  { question: "The four humours were blood, phlegm, yellow bile and black bile.", options: ["True", "False"], answer: 0 },
+  { question: "People carried sweet-smelling herbs because they believed pleasant smells could protect them from disease.", options: ["True", "False"], answer: 0 },
+  { question: "Some medieval people believed witchcraft and evil spirits could cause illness.", options: ["True", "False"], answer: 0 },
+  { question: "Astrology sometimes influenced when medieval doctors performed treatments.", options: ["True", "False"], answer: 0 },
+  { question: "Religious beliefs played no role in medieval medicine.", options: ["True", "False"], answer: 1 },
+  { question: "People sometimes prayed to saints and visited shrines for healing.", options: ["True", "False"], answer: 0 },
+  { question: "Barber-surgeons only cut hair and never performed medical procedures.", options: ["True", "False"], answer: 1 },
+  { question: "Barber-surgeons could pull out teeth and treat wounds.", options: ["True", "False"], answer: 0 },
+  { question: "The red and white barber's pole is connected to bloodletting and bandages.", options: ["True", "False"], answer: 0 },
+  { question: "Modern anaesthetics were available during the Middle Ages.", options: ["True", "False"], answer: 1 },
+  { question: "Lack of knowledge about germs made infections a serious risk during medieval surgery.", options: ["True", "False"], answer: 0 },
+  { question: "Modern medicine relies more on scientific evidence than astrology and superstition.", options: ["True", "False"], answer: 0 },
+];
+
 function AncientMedicineQuiz() {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [current, setCurrent] = useState(0);
@@ -1369,6 +1423,45 @@ function AncientMedicineQuiz() {
           {selected !== null && <div className="mt-4"><p className={`font-semibold ${selected === question.answer ? "text-green-800" : "text-red-800"}`}>{selected === question.answer ? "Correct!" : `Not quite. The correct answer is: ${question.options[question.answer]}`}</p><button type="button" onClick={() => { if (current === 4) setFinished(true); else setCurrent((value) => value + 1); setSelected(null); }} className="mt-4 rounded-xl bg-[#153B50] px-5 py-3 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">{current === 4 ? "See your score" : "Next question"}</button></div>}
         </div>
       ) : null}
+    </article>
+  );
+}
+
+function MedievalMedicineQuiz() {
+  const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [current, setCurrent] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
+  const startQuiz = () => {
+    const shuffled = [...medievalMedicineQuestions];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    setQuestions(shuffled.slice(0, 5));
+    setCurrent(0);
+    setScore(0);
+    setSelected(null);
+    setFinished(false);
+  };
+  useEffect(() => { startQuiz(); }, []);
+  const question = questions[current];
+
+  return (
+    <article className="content-card" aria-live="polite">
+      <p className="eyebrow">Test your knowledge</p>
+      <h2 className="section-title mt-2">Medieval Medicine Quiz</h2>
+      {finished ? (
+        <div className="mt-5"><p className="text-xl font-semibold text-[#153B50]">You scored {score} out of 5!</p><button type="button" onClick={startQuiz} className="mt-4 rounded-xl bg-[#153B50] px-5 py-3 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">Try another five</button></div>
+      ) : question ? (
+        <div className="mt-5">
+          <p className="text-sm font-semibold text-[#8A5A24]">Question {current + 1} of 5</p>
+          <h3 className="mt-2 text-lg font-semibold leading-7 text-[#153B50]">{question.question}</h3>
+          <div className="mt-4 grid gap-2">{question.options.map((option, index) => <button key={option} type="button" disabled={selected !== null} onClick={() => { setSelected(index); if (index === question.answer) setScore((value) => value + 1); }} className={`rounded-xl border p-3 text-left text-sm transition ${selected === null ? "border-[#153B50]/20 bg-[#F4EBDD] text-[#283746] hover:border-[#153B50]" : index === question.answer ? "border-green-700 bg-green-50 text-green-900" : selected === index ? "border-red-700 bg-red-50 text-red-900" : "border-[#153B50]/10 bg-[#F4EBDD] text-[#283746]/70"}`}>{option}</button>)}</div>
+          {selected !== null && <div className="mt-4"><p className={`font-semibold ${selected === question.answer ? "text-green-800" : "text-red-800"}`}>{selected === question.answer ? "Correct!" : `Not quite. The correct answer is: ${question.options[question.answer]}`}</p><button type="button" onClick={() => { if (current === 4) setFinished(true); else setCurrent((value) => value + 1); setSelected(null); }} className="mt-4 rounded-xl bg-[#153B50] px-5 py-3 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">{current === 4 ? "See your score" : "Next question"}</button></div>}
+        </div>
+      ) : <p className="mt-4 text-sm text-[#283746]">Preparing your questions…</p>}
     </article>
   );
 }
