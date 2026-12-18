@@ -1098,6 +1098,15 @@ function MedievalMedicineContent() {
       </article>
 
       <article className="content-card">
+        <p className="eyebrow">Watch</p>
+        <h2 className="section-title mt-2">Medieval Medicine</h2>
+        <video className="mt-4 aspect-video w-full rounded-xl bg-[#153B50]" controls preload="metadata" aria-label="Video about medieval medicine">
+          <source src="/medival_people_medicine.mp4" type="video/mp4" />
+          Your browser does not support the video element.
+        </video>
+      </article>
+
+      <article className="content-card">
         <p className="eyebrow">The plague</p>
         <h2 className="section-title mt-2">The Black Death</h2>
         <p className="mt-3 text-sm leading-6 text-[#283746]">
