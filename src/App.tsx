@@ -114,6 +114,7 @@ type StoredAccount = {
 };
 
 const ACCOUNT_STORAGE_KEY = "medical-time-machine.accounts.v1";
+const AUTH_STORAGE_KEY = "medical-time-machine.session.v1";
 const PASSWORD_HASH_ITERATIONS = 310_000;
 
 function isStoredAccount(value: unknown): value is StoredAccount {
@@ -850,6 +851,7 @@ function RenaissanceMedicineContent() {
         <article className="content-card">
           <div className="grid items-center gap-6 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
+              <img src="/monkey_clipboard.webp" alt="A cartoon monkey holding a clipboard and presenting the video" className="mb-4 mx-auto w-36 object-contain sm:w-44" />
               <p className="eyebrow">Watch · 4 min 43 sec</p>
               <h2 className="section-title mt-2">Vesalius, Paré and Harvey</h2>
               <p className="mt-3 text-sm leading-6 text-[#283746]">
@@ -1460,6 +1462,8 @@ function MedievalMedicineQuiz() {
 }
 
 function AncientMedicineContent() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [quizStarted, setQuizStarted] = useState(false);
   const egyptianIngredients = [
     ["Garlic and Onions", "Used for various illnesses and general health. These common foods were believed to have healing properties."],
     ["Honey", "Applied to wounds and cuts. Honey has antibacterial properties and is still used in some modern wound dressings."],
@@ -1477,6 +1481,8 @@ function AncientMedicineContent() {
 
   return (
     <div className="grid gap-5">
+      <style>{`.ancient-reader > article { display: none; }.ancient-reader > article:nth-child(${currentSlide + 1}) { display: block; }`}</style>
+      <div className="ancient-reader">
       <article className="content-card">
         <p className="eyebrow">Ancient medicine</p>
         <h2 className="mt-2 font-serif text-2xl">How Did Ancient Civilisations Use Natural Ingredients to Treat Illness?</h2>
@@ -1634,10 +1640,23 @@ function AncientMedicineContent() {
         <p className="mt-3 text-sm leading-7 text-[#283746]">
           Although modern medicine has developed significantly, some ingredients first used in ancient times are still recognised for medicinal properties. Ancient medicine shows how people used the natural world to understand illness, treat injuries, and improve health long before modern science existed.
         </p>
+        <p className="medical-note mt-4">This content is for historical education and is not medical advice. Historical remedies should not be used as substitutes for evidence-based care.</p>
       </article>
-
-      <p className="medical-note">This content is for historical education and is not medical advice. Historical remedies should not be used as substitutes for evidence-based care.</p>
-      <AncientMedicineQuiz />
+      </div>
+      <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#153B50]/15 bg-[#F4EBDD] p-3">
+        <button type="button" onClick={() => setCurrentSlide((slide) => Math.max(0, slide - 1))} disabled={currentSlide === 0} aria-label="Previous slide" className="inline-flex items-center gap-2 rounded-xl px-3 py-2 font-semibold text-[#153B50] hover:bg-[#153B50]/10 disabled:cursor-not-allowed disabled:opacity-40">
+          <Icon name="arrow" size={20} /> <span className="hidden sm:inline">Back</span>
+        </button>
+        <span className="text-sm font-semibold text-[#283746]">Slide {currentSlide + 1} of 8</span>
+        {currentSlide < 7 ? (
+          <button type="button" onClick={() => setCurrentSlide((slide) => Math.min(7, slide + 1))} aria-label="Next slide" className="inline-flex items-center gap-2 rounded-xl bg-[#153B50] px-3 py-2 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">
+            <span className="hidden sm:inline">Next</span> <Icon name="arrow" size={20} />
+          </button>
+        ) : (
+          <button type="button" onClick={() => setQuizStarted(true)} className="rounded-xl bg-[#153B50] px-4 py-2 font-semibold text-[#F4EBDD] hover:bg-[#24556B]">Start quiz now</button>
+        )}
+      </div>
+      {quizStarted && <AncientMedicineQuiz />}
     </div>
   );
 }
@@ -1652,6 +1671,35 @@ export default function App() {
   const [isNewUser, setIsNewUser] = useState(false);
   const [page, setPage] = useState<Page>("dashboard");
   const [authMode, setAuthMode] = useState<"sign-in" | "create-account">("sign-in");
+  const [restoringSession, setRestoringSession] = useState(true);
+
+  useEffect(() => {
+    try {
+      const email = window.localStorage.getItem(AUTH_STORAGE_KEY);
+      if (email) {
+        const account = loadAccounts().find((savedAccount) => savedAccount.email === email);
+        if (account) {
+          setAccountEmail(account.email);
+          setFirstName(account.firstName || "Member");
+          setJoinedAt(account.joinedAt);
+          setStreakCount(account.streakCount ?? 0);
+          setLastVisitedPage(navItems.some((item) => item.page === account.lastVisitedPage)
+            ? account.lastVisitedPage as Page
+            : undefined);
+          setIsNewUser(false);
+          setSignedIn(true);
+        } else {
+          window.localStorage.removeItem(AUTH_STORAGE_KEY);
+        }
+      }
+    } catch {
+      window.localStorage.removeItem(AUTH_STORAGE_KEY);
+    } finally {
+      setRestoringSession(false);
+    }
+  }, []);
+
+  if (restoringSession) return null;
 
   if (!signedIn && authMode === "create-account") {
     return (
@@ -1664,6 +1712,7 @@ export default function App() {
           setFirstName(account.firstName ?? "Member");
           setJoinedAt(account.joinedAt);
           setIsNewUser(true);
+          window.localStorage.setItem(AUTH_STORAGE_KEY, account.email);
           setSignedIn(true);
           setPage("dashboard");
         }}
@@ -1685,6 +1734,7 @@ export default function App() {
           setFirstName(account.firstName || "Member");
           setJoinedAt(account.joinedAt);
           setIsNewUser(false);
+          window.localStorage.setItem(AUTH_STORAGE_KEY, account.email);
           setSignedIn(true);
         }}
         onCreateAccount={() => setAuthMode("create-account")}
@@ -1707,6 +1757,7 @@ export default function App() {
       firstName={firstName}
       joinedAt={joinedAt}
       onLogout={() => {
+        window.localStorage.removeItem(AUTH_STORAGE_KEY);
         setSignedIn(false);
         setFirstName("");
         setAccountEmail("");
