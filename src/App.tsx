@@ -621,7 +621,7 @@ function Dashboard({
             <p className="mt-1 font-serif text-xl leading-tight sm:text-2xl">{streakCount} {streakCount === 1 ? "day" : "days"} in a row</p>
             <p className="mt-1 text-xs text-[#F4EBDD]/75 sm:text-sm">Log in tomorrow to keep it going.</p>
           </div>
-          {lastVisitedTopic && (
+          {!isNewUser && lastVisitedTopic && (
             <button
               type="button"
               onClick={() => navigate(lastVisitedTopic.page)}
@@ -864,17 +864,10 @@ function RenaissanceMedicineContent() {
                 Watch on YouTube <Icon name="arrow" size={17} />
               </a>
             </div>
-            <div className="aspect-video overflow-hidden rounded-xl bg-[#153B50]">
-              <iframe
-                className="h-full w-full"
-                src="https://www.youtube-nocookie.com/embed/walfj2dpU-E"
-                title="Vesalius, Paré and Harvey - BBC Bitesize for Teachers"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
+            <video className="aspect-video w-full rounded-xl bg-[#153B50]" controls preload="metadata" aria-label="Video about medieval medicine">
+              <source src="/medival_people_medicine.mp4" type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
           </div>
         </article>
 
@@ -1097,16 +1090,7 @@ function MedievalMedicineContent() {
         </p>
       </article>
 
-      <article className="content-card">
-        <p className="eyebrow">Watch</p>
-        <h2 className="section-title mt-2">Medieval Medicine</h2>
-        <video className="mt-4 aspect-video w-full rounded-xl bg-[#153B50]" controls preload="metadata" aria-label="Video about medieval medicine">
-          <source src="/medival_people_medicine.mp4" type="video/mp4" />
-          Your browser does not support the video element.
-        </video>
-      </article>
-
-      <article className="content-card">
+<article className="content-card">
         <p className="eyebrow">The plague</p>
         <h2 className="section-title mt-2">The Black Death</h2>
         <p className="mt-3 text-sm leading-6 text-[#283746]">
