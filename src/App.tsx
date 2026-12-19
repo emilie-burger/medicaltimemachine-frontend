@@ -744,19 +744,11 @@ function RenaissanceMedicineContent() {
           <div className="grid items-center gap-6 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <img src="/monkey_clipboard.webp" alt="A cartoon monkey holding a clipboard and presenting the video" className="mb-4 mx-auto w-36 object-contain sm:w-44" />
-              <p className="eyebrow">Watch · 4 min 43 sec</p>
-              <h2 className="section-title mt-2">Vesalius, Paré and Harvey</h2>
+              <p className="eyebrow">Watch · Medieval medicine</p>
+              <h2 className="section-title mt-2">Medicine in the Middle Ages</h2>
               <p className="mt-3 text-sm leading-6 text-[#283746]">
-                Meet three medical pioneers in this animated BBC Bitesize explainer, made for learners aged 14–16.
+                Explore the beliefs, remedies, and medical practitioners that shaped care during the Middle Ages.
               </p>
-              <a
-                href="https://www.youtube.com/watch?v=walfj2dpU-E"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#153B50] underline underline-offset-4"
-              >
-                Watch on YouTube <Icon name="arrow" size={17} />
-              </a>
             </div>
             <video className="aspect-video w-full rounded-xl bg-[#153B50]" controls preload="metadata" aria-label="Video about medieval medicine">
               <source src="/medival_people_medicine.mp4" type="video/mp4" />
