@@ -102,183 +102,75 @@ function formatCurrentDate() {
   return `${date.toLocaleDateString("en", { weekday: "long" })}, ${day}${suffix} of ${month}`;
 }
 
-type StoredAccount = {
+type ApiUser = {
+  id: string;
+  firstName: string;
   email: string;
-  firstName?: string;
-  joinedAt?: string;
-  salt: string;
-  passwordHash: string;
-  streakCount?: number;
-  lastActiveDate?: string;
-  lastVisitedPage?: string;
+  joinedAt: string;
+  streakCount: number;
+  lastActiveDate: string | null;
+  lastVisitedPage: string | null;
 };
 
-const ACCOUNT_STORAGE_KEY = "medical-time-machine.accounts.v1";
-const AUTH_STORAGE_KEY = "medical-time-machine.session.v1";
-const PASSWORD_HASH_ITERATIONS = 310_000;
+type AuthResponse = { token: string; user: ApiUser };
 
-function isStoredAccount(value: unknown): value is StoredAccount {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "email" in value &&
-    typeof value.email === "string" &&
-    (!("firstName" in value) || typeof value.firstName === "string") &&
-    (!("joinedAt" in value) ||
-      (typeof value.joinedAt === "string" && !Number.isNaN(Date.parse(value.joinedAt)))) &&
-    (!("streakCount" in value) ||
-      (typeof value.streakCount === "number" && Number.isInteger(value.streakCount) && value.streakCount >= 0)) &&
-    (!("lastActiveDate" in value) || typeof value.lastActiveDate === "string") &&
-    (!("lastVisitedPage" in value) || typeof value.lastVisitedPage === "string") &&
-    "salt" in value &&
-    typeof value.salt === "string" &&
-    "passwordHash" in value &&
-    typeof value.passwordHash === "string"
-  );
+const AUTH_TOKEN_KEY = "medical-time-machine.token.v1";
+const LEGACY_STORAGE_KEYS = ["medical-time-machine.accounts.v1", "medical-time-machine.session.v1"];
+const API_URL = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:3000" : "")).replace(/\/+$/, "");
+
+class ApiError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
 }
 
-function loadAccounts(): StoredAccount[] {
-  let serialized: string | null;
+function apiErrorMessage(status: number, data: unknown): string {
+  if (status === 429) return "Too many attempts. Please wait a few minutes and try again.";
+  if (status === 400) return "Please check your details and try again.";
+  if (typeof data === "object" && data !== null && "error" in data && typeof data.error === "string") {
+    return data.error.endsWith(".") ? data.error : `${data.error}.`;
+  }
+  return "Something went wrong. Please try again.";
+}
+
+async function apiRequest<T>(path: string, options: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
+  if (!API_URL) throw new Error("The app isn't connected to its server yet.");
+
+  let response: Response;
   try {
-    serialized = window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
+    response = await fetch(`${API_URL}/api/v1${path}`, {
+      method: options.method ?? "GET",
+      headers: {
+        ...(options.body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
+      },
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
   } catch {
-    throw new Error("Browser storage is unavailable. Enable storage and try again.");
+    throw new Error("Couldn't reach the server. Check your connection and try again.");
   }
 
-  if (!serialized) return [];
+  const data: unknown = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(apiErrorMessage(response.status, data), response.status);
+  return data as T;
+}
 
-  let parsed: unknown;
+function readStoredToken(): string | null {
   try {
-    parsed = JSON.parse(serialized);
+    for (const key of LEGACY_STORAGE_KEYS) window.localStorage.removeItem(key);
+    return window.localStorage.getItem(AUTH_TOKEN_KEY);
   } catch {
-    throw new Error("Saved account data could not be read.");
+    return null;
   }
-
-  if (!Array.isArray(parsed) || !parsed.every(isStoredAccount)) {
-    throw new Error("Saved account data is invalid.");
-  }
-
-  return parsed;
 }
 
-function saveAccounts(accounts: StoredAccount[]) {
+function storeToken(token: string | null) {
   try {
-    window.localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(accounts));
+    if (token) window.localStorage.setItem(AUTH_TOKEN_KEY, token);
+    else window.localStorage.removeItem(AUTH_TOKEN_KEY);
   } catch {
-    throw new Error("Your account could not be saved in this browser. Check available storage and try again.");
+    // Storage may be blocked; the session then lasts only until the page is closed.
   }
-}
-
-function saveLastVisitedPage(email: string, page: Page) {
-  const accounts = loadAccounts();
-  const accountIndex = accounts.findIndex((account) => account.email === email);
-  if (accountIndex < 0) return;
-
-  accounts[accountIndex] = { ...accounts[accountIndex], lastVisitedPage: page };
-  saveAccounts(accounts);
-}
-
-function localDateKey(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function recordAccountLogin(email: string) {
-  const accounts = loadAccounts();
-  const accountIndex = accounts.findIndex((account) => account.email === email);
-  if (accountIndex < 0) throw new Error("Your account could not be found in this browser.");
-
-  const account = accounts[accountIndex];
-  const today = localDateKey();
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  const lastActiveDate = account.lastActiveDate;
-  const streakCount = lastActiveDate === today
-    ? account.streakCount ?? 1
-    : lastActiveDate === localDateKey(yesterday)
-      ? (account.streakCount ?? 0) + 1
-      : 1;
-
-  accounts[accountIndex] = { ...account, streakCount, lastActiveDate: today };
-  saveAccounts(accounts);
-  return streakCount;
-}
-
-function encodeBase64(bytes: Uint8Array): string {
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return window.btoa(binary);
-}
-
-async function hashPassword(password: string, salt?: string) {
-  if (!window.crypto?.subtle) {
-    throw new Error("Secure password hashing is unavailable in this browser.");
-  }
-
-  const saltBytes = salt
-    ? Uint8Array.from(window.atob(salt), (character) => character.charCodeAt(0))
-    : window.crypto.getRandomValues(new Uint8Array(16));
-  const key = await window.crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
-  );
-  const derivedBits = await window.crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: saltBytes, iterations: PASSWORD_HASH_ITERATIONS, hash: "SHA-256" },
-    key,
-    256,
-  );
-
-  return { salt: salt ?? encodeBase64(saltBytes), passwordHash: encodeBase64(new Uint8Array(derivedBits)) };
-}
-
-function hashesMatch(first: string, second: string): boolean {
-  if (first.length !== second.length) return false;
-  let difference = 0;
-  for (let index = 0; index < first.length; index += 1) {
-    difference |= first.charCodeAt(index) ^ second.charCodeAt(index);
-  }
-  return difference === 0;
-}
-
-async function createLocalAccount(firstName: string, email: string, password: string): Promise<StoredAccount> {
-  const normalizedFirstName = firstName.trim();
-  if (!normalizedFirstName) {
-    throw new Error("Enter your first name.");
-  }
-
-  const normalizedEmail = email.trim().toLowerCase();
-  const accounts = loadAccounts();
-  if (accounts.some((account) => account.email === normalizedEmail)) {
-    throw new Error("An account with that email already exists in this browser.");
-  }
-
-  const credentials = await hashPassword(password);
-  const account = {
-    firstName: normalizedFirstName,
-    email: normalizedEmail,
-    joinedAt: new Date().toISOString(),
-    ...credentials,
-  };
-  saveAccounts([...accounts, account]);
-  return account;
-}
-
-async function verifyLocalAccount(email: string, password: string): Promise<StoredAccount> {
-  const normalizedEmail = email.trim().toLowerCase();
-  const account = loadAccounts().find((savedAccount) => savedAccount.email === normalizedEmail);
-  if (!account) throw new Error("Email or password is incorrect.");
-
-  const credentials = await hashPassword(password, account.salt);
-  if (!hashesMatch(credentials.passwordHash, account.passwordHash)) {
-    throw new Error("Email or password is incorrect.");
-  }
-
-  return account;
 }
 
 function Login({
@@ -1663,8 +1555,8 @@ function AncientMedicineContent() {
 
 export default function App() {
   const [signedIn, setSignedIn] = useState(false);
+  const [token, setToken] = useState<string>();
   const [firstName, setFirstName] = useState("");
-  const [accountEmail, setAccountEmail] = useState("");
   const [joinedAt, setJoinedAt] = useState<string>();
   const [streakCount, setStreakCount] = useState(0);
   const [lastVisitedPage, setLastVisitedPage] = useState<Page>();
@@ -1673,47 +1565,62 @@ export default function App() {
   const [authMode, setAuthMode] = useState<"sign-in" | "create-account">("sign-in");
   const [restoringSession, setRestoringSession] = useState(true);
 
+  function applyUser(user: ApiUser, sessionToken: string, newUser: boolean) {
+    setToken(sessionToken);
+    setFirstName(user.firstName || "Member");
+    setJoinedAt(user.joinedAt);
+    setStreakCount(user.streakCount);
+    setLastVisitedPage(navItems.some((item) => item.page === user.lastVisitedPage)
+      ? user.lastVisitedPage as Page
+      : undefined);
+    setIsNewUser(newUser);
+    setSignedIn(true);
+  }
+
+  function signOut() {
+    storeToken(null);
+    setSignedIn(false);
+    setToken(undefined);
+    setFirstName("");
+    setJoinedAt(undefined);
+    setStreakCount(0);
+    setLastVisitedPage(undefined);
+    setPage("dashboard");
+  }
+
   useEffect(() => {
-    try {
-      const email = window.localStorage.getItem(AUTH_STORAGE_KEY);
-      if (email) {
-        const account = loadAccounts().find((savedAccount) => savedAccount.email === email);
-        if (account) {
-          setAccountEmail(account.email);
-          setFirstName(account.firstName || "Member");
-          setJoinedAt(account.joinedAt);
-          setStreakCount(account.streakCount ?? 0);
-          setLastVisitedPage(navItems.some((item) => item.page === account.lastVisitedPage)
-            ? account.lastVisitedPage as Page
-            : undefined);
-          setIsNewUser(false);
-          setSignedIn(true);
-        } else {
-          window.localStorage.removeItem(AUTH_STORAGE_KEY);
-        }
-      }
-    } catch {
-      window.localStorage.removeItem(AUTH_STORAGE_KEY);
-    } finally {
+    const savedToken = readStoredToken();
+    if (!savedToken) {
       setRestoringSession(false);
+      return;
     }
+
+    apiRequest<{ user: ApiUser }>("/auth/me", { token: savedToken })
+      .then(({ user }) => applyUser(user, savedToken, false))
+      .catch((error: unknown) => {
+        if (error instanceof ApiError && error.status === 401) storeToken(null);
+      })
+      .finally(() => setRestoringSession(false));
   }, []);
 
-  if (restoringSession) return null;
+  if (restoringSession) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#F4EBDD] text-[#153B50]">
+        <p className="font-serif text-xl">Loading…</p>
+      </main>
+    );
+  }
 
   if (!signedIn && authMode === "create-account") {
     return (
       <CreateAccount
         onCreateAccount={async (firstName, email, password) => {
-          const account = await createLocalAccount(firstName, email, password);
-          setStreakCount(recordAccountLogin(account.email));
-          setAccountEmail(account.email);
-          setLastVisitedPage(undefined);
-          setFirstName(account.firstName ?? "Member");
-          setJoinedAt(account.joinedAt);
-          setIsNewUser(true);
-          window.localStorage.setItem(AUTH_STORAGE_KEY, account.email);
-          setSignedIn(true);
+          const { token: newToken, user } = await apiRequest<AuthResponse>("/auth/register", {
+            method: "POST",
+            body: { firstName: firstName.trim(), email: email.trim(), password },
+          });
+          storeToken(newToken);
+          applyUser(user, newToken, true);
           setPage("dashboard");
         }}
         onBackToLogin={() => setAuthMode("sign-in")}
@@ -1725,17 +1632,12 @@ export default function App() {
     return (
       <Login
         onLogin={async (email, password) => {
-          const account = await verifyLocalAccount(email, password);
-          setStreakCount(recordAccountLogin(account.email));
-          setAccountEmail(account.email);
-          setLastVisitedPage(navItems.some((item) => item.page === account.lastVisitedPage)
-            ? account.lastVisitedPage as Page
-            : undefined);
-          setFirstName(account.firstName || "Member");
-          setJoinedAt(account.joinedAt);
-          setIsNewUser(false);
-          window.localStorage.setItem(AUTH_STORAGE_KEY, account.email);
-          setSignedIn(true);
+          const { token: newToken, user } = await apiRequest<AuthResponse>("/auth/login", {
+            method: "POST",
+            body: { email: email.trim(), password },
+          });
+          storeToken(newToken);
+          applyUser(user, newToken, false);
         }}
         onCreateAccount={() => setAuthMode("create-account")}
       />
@@ -1746,7 +1648,10 @@ export default function App() {
     setPage(nextPage);
     if (nextPage !== "dashboard") {
       setLastVisitedPage(nextPage);
-      saveLastVisitedPage(accountEmail, nextPage);
+      apiRequest("/users/me/progress", { method: "PATCH", token, body: { lastVisitedPage: nextPage } })
+        .catch((error: unknown) => {
+          if (error instanceof ApiError && error.status === 401) signOut();
+        });
     }
   }
 
@@ -1756,15 +1661,7 @@ export default function App() {
       setPage={navigateToPage}
       firstName={firstName}
       joinedAt={joinedAt}
-      onLogout={() => {
-        window.localStorage.removeItem(AUTH_STORAGE_KEY);
-        setSignedIn(false);
-        setFirstName("");
-        setAccountEmail("");
-        setJoinedAt(undefined);
-        setStreakCount(0);
-        setLastVisitedPage(undefined);
-      }}
+      onLogout={signOut}
     >
       {page === "dashboard" && <Dashboard navigate={navigateToPage} firstName={firstName} isNewUser={isNewUser} streakCount={streakCount} lastVisitedPage={lastVisitedPage} />}
       {page === "modern-medicine-technology" && <Medications />}
